@@ -78,6 +78,7 @@ copyJsQuery(StringInfo buf, JsQueryItem *jsq)
 				for(i=0; i<jsq->array.nelems; i++)
 					appendBinaryStringInfo(buf, (char*)&i /* fake value */, sizeof(i));
 
+				i = 0;
 				while(jsqIterateArray(jsq, &elem))
 				{
 					chld = copyJsQuery(buf, &elem);
